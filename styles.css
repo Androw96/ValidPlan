@@ -4352,3 +4352,60 @@ html[lang="de"] .page-hero h1 {
     font-size: 0.84rem;
   }
 }
+
+/* ==========================================================================
+   LAYOUT JAVÍTÁSOK (2026-12) – egységes oldalszélesség
+   Korábban a fejléc, a lábléc, a .page-main és a .section-pad mind saját
+   szélességet és margót számolt, ezért az aloldalakon a szekciók 16 px-lel
+   beljebb kezdődtek, mint a hero és a fejléc (elcsúszás). Mostantól minden
+   fő blokk ugyanazt a két változót használja: --page-max és --page-gutter.
+   ========================================================================== */
+:root {
+  --page-max: 1180px;
+  --page-gutter: 16px;
+}
+
+@media (max-width: 700px) {
+  :root { --page-gutter: 10px; }
+}
+
+@media (max-width: 420px) {
+  :root { --page-gutter: 7px; }
+}
+
+.site-header,
+.site-footer,
+.page-main,
+.section-grid,
+.section-pad,
+.stats {
+  width: min(var(--page-max), 100% - 2 * var(--page-gutter));
+}
+
+/* Az aloldalakon a .page-main már középre tesz – a benne lévő szekciók
+   kitöltik a teljes szélességet, nem húzzák be magukat még egyszer. */
+.page-main .section-pad,
+.page-main .section-grid {
+  width: 100%;
+}
+
+/* A hero jobb felső íves díszvonala keskenyebb kijelzőn átfutott a címen. */
+@media (max-width: 1100px) {
+  .page-hero::after {
+    display: none;
+  }
+}
+
+/* A 3D nézet ne fedje el a vezérlőket, és ne lógjon ki keskeny kijelzőn. */
+.bridge-viewport {
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* ≤1060 px-en a zoom sáv a teljes szélességet elfoglalja – a "drag rotate"
+   felirat alá csúszott, ezért ott elrejtjük. */
+@media (max-width: 1060px) {
+  .bridge-viewport::after {
+    display: none;
+  }
+}

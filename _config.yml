@@ -1,5 +1,8 @@
 exclude:
+  - backend
   - admin.html
   - admin.js
+  - szerkeszto.html
+  - tools
   - .serveo_validplan_key
   - .serveo_validplan_key.pub
