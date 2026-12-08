@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="hu">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <title>ValidPlan | Secure Admin</title>
+    <link rel="icon" type="image/svg+xml" href="favicon-validplan.svg?v=20260903-favicon-2" />
+    <link rel="alternate icon" type="image/png" href="favicon-32.png?v=20260903-favicon-2" />
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=20260903-favicon-2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css?v=20261208" />
+  </head>
+  <body class="admin-page">
+    <main class="admin-shell">
+      <section class="admin-login" data-admin-login>
+        <div class="admin-brand">
+          <img src="logo-validplan-new.png" alt="ValidPlan logó" />
+          <span>Secure Admin</span>
+        </div>
+        <h1>Admin belépés</h1>
+        <p>
+          Ez a lokális admin felület csak ezen a gépen használható. A publikus weboldalra
+          nem kerül ki, a belépést pedig admin key védi.
+        </p>
+        <form class="admin-login-form" data-admin-login-form>
+          <label for="admin-key">Admin key</label>
+          <input id="admin-key" name="admin-key" type="password" autocomplete="current-password" required />
+          <button type="submit">Belépés</button>
+        </form>
+        <p class="admin-status" data-admin-login-status></p>
+      </section>
+
+      <section class="admin-workspace" data-admin-workspace hidden>
+        <header class="admin-topbar">
+          <div class="admin-brand">
+            <img src="logo-validplan-new.png" alt="ValidPlan logó" />
+            <span>Content Control</span>
+          </div>
+          <div class="admin-actions">
+            <a href="index.html" target="_blank" rel="noopener">Oldal megnyitása</a>
+            <button type="button" data-admin-lock>Kijelentkezés</button>
+          </div>
+        </header>
+
+        <section class="admin-panel admin-warning">
+          <h2>Biztonsági megjegyzés</h2>
+          <p>
+            A publikus weboldal nem tartalmaz admin felületet. Ez a szerkesztő csak helyi
+            használatra van, a látogatók felé pedig kizárólag a publikus tartalomfájl kerül ki.
+          </p>
+        </section>
+
+        <section class="admin-panel admin-github-panel">
+          <h2>Élesítés</h2>
+          <p>
+            Ha azt szeretnéd, hogy a változtatás minden látogatónál megjelenjen, exportáld a
+            tartalmat <strong>content-overrides.json</strong> néven, és cseréld le vele a
+            weboldal mappájában (és a szerveren) lévő azonos nevű fájlt.
+          </p>
+        </section>
+
+        <section class="admin-panel admin-global-settings">
+          <div>
+            <p class="eyebrow">Globális beállítás</p>
+            <label for="admin-default-language">Alapértelmezett nyelv</label>
+            <select id="admin-default-language" data-admin-default-language>
+              <option value="hu">Magyar</option>
+              <option value="en">English</option>
+              <option value="de">Deutsch</option>
+            </select>
+          </div>
+          <p>
+            Ez az egész weboldal alapnyelve. Nem az aktuálisan kiválasztott oldalhoz tartozik,
+            hanem minden publikus oldal első betöltésére vonatkozik.
+          </p>
+        </section>
+
+        <section class="admin-grid">
+          <aside class="admin-panel">
+            <h2>Szűrés és mentés</h2>
+            <label for="admin-language">Szerkesztett nyelv</label>
+            <select id="admin-language" data-admin-language>
+              <option value="hu">Magyar</option>
+              <option value="en">English</option>
+              <option value="de">Deutsch</option>
+            </select>
+
+            <label for="admin-page">Oldal kiválasztása</label>
+            <select id="admin-page" data-admin-page>
+              <option value="home">Főoldal</option>
+              <option value="about">Rólunk oldal</option>
+              <option value="expertise">Szakértelem oldal</option>
+              <option value="building">Magasépítés oldal</option>
+              <option value="bridges">Hidak oldal</option>
+              <option value="references">Referenciák oldal</option>
+              <option value="process">Folyamat oldal</option>
+              <option value="contact">Kapcsolat oldal</option>
+              <option value="navigation">Menüpontok</option>
+              <option value="intro">Intro oldal</option>
+              <option value="site">Közös elemek</option>
+              <option value="all">Minden szöveg</option>
+            </select>
+
+            <div class="admin-button-stack">
+              <button type="button" data-admin-save>Mentés ebben a böngészőben</button>
+              <button type="button" data-admin-export>content-overrides.json export</button>
+              <button type="button" data-admin-copy>JSON másolás</button>
+              <button type="button" data-admin-import>JSON import</button>
+              <button type="button" class="danger" data-admin-reset>Helyi módosítások törlése</button>
+            </div>
+            <input type="file" accept="application/json" data-admin-file hidden />
+            <p class="admin-status" data-admin-status></p>
+          </aside>
+
+          <section class="admin-panel admin-editor">
+            <div class="admin-editor-head">
+              <h2>Oldalszövegek</h2>
+              <span data-admin-count></span>
+            </div>
+            <div class="admin-fields" data-admin-fields></div>
+          </section>
+        </section>
+
+        <section class="admin-panel admin-reference-panel">
+          <h2>Referencia PDF feltöltés</h2>
+          <p>
+            A feltöltött PDF ebben a böngészőben azonnal hozzáadódik a Referenciák oldal listájához.
+            Publikus megjelenéshez exportáld a content-overrides.json fájlt, majd cseréld le vele a szerveren lévő fájlt.
+            Nagyobb PDF-eknél érdemes később a fájlt külön a repó references mappájába feltölteni.
+          </p>
+          <form class="admin-reference-form" data-admin-reference-form>
+            <div class="admin-reference-fields">
+              <label>
+                Cím
+                <input name="title" type="text" required />
+              </label>
+              <label>
+                Kategória / meta
+                <input name="meta" type="text" value="Új referencia" />
+              </label>
+              <label>
+                Rövid leírás
+                <textarea name="copy" rows="3"></textarea>
+              </label>
+              <label>
+                PDF fájl
+                <input name="pdf" type="file" accept="application/pdf" required />
+              </label>
+            </div>
+            <div class="admin-button-stack">
+              <button type="submit">PDF hozzáadása</button>
+              <button type="button" class="danger" data-admin-reference-clear>Helyi PDF referenciák törlése</button>
+            </div>
+          </form>
+          <div class="admin-reference-list" data-admin-reference-list></div>
+        </section>
+
+        <section class="admin-panel admin-key-panel">
+          <h2>Admin key csere</h2>
+          <p>
+            Az új kulcs csak ebben a böngészőben lép életbe, és nem kerül sima szövegként mentésre.
+            Minimum 32 karakter, és kezdődjön így: <strong>Myth0s0k_</strong>
+          </p>
+          <form class="admin-key-form" data-admin-key-form>
+            <label for="new-admin-key">Új admin key</label>
+            <input id="new-admin-key" type="password" autocomplete="new-password" />
+            <button type="submit">Kulcs hash mentése</button>
+          </form>
+        </section>
+      </section>
+    </main>
+
+    <script src="js/translations.js?v=20261208"></script>
+    <script src="js/bridge-viewer.js?v=20261208"></script>
+    <script src="js/main.js?v=20261208"></script>
+    <script src="admin.js?v=20261208"></script>
+  </body>
+</html>

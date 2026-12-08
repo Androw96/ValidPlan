@@ -1,0 +1,49 @@
+{
+  "format": "validplan-mesh-v1",
+  "source": "hid 3d.obj",
+  "cellSize": 0.05,
+  "vertexCount": 217004,
+  "indexCount": 1307028,
+  "triangleCount": 435676,
+  "sourceTriangles": 3102560,
+  "elements": 607,
+  "binary": "hid-3d.bin",
+  "layout": "little endian: Float32 x,y,z * vertexCount, then Uint32 index * indexCount",
+  "materials": [
+    {
+      "name": "Concrete,_C60/75",
+      "start": 0,
+      "count": 654063
+    },
+    {
+      "name": "MATERIAL_NOT_DEFINED",
+      "start": 654063,
+      "count": 314754
+    },
+    {
+      "name": "Concrete,_C35/45",
+      "start": 968817,
+      "count": 95028
+    },
+    {
+      "name": "Asphalt,_Bitumen",
+      "start": 1063845,
+      "count": 9375
+    },
+    {
+      "name": "Concrete,_C30/37",
+      "start": 1073220,
+      "count": 1296
+    },
+    {
+      "name": "Steel,_S_235",
+      "start": 1074516,
+      "count": 82224
+    },
+    {
+      "name": "Steel,_Paint_Finish,_Dark_Gray",
+      "start": 1156740,
+      "count": 150288
+    }
+  ]
+}
